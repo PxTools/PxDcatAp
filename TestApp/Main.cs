@@ -19,7 +19,7 @@ namespace TestApp
                 CatalogTitles = new List<KeyValuePair<string, string>> { new KeyValuePair<string, string>("sv", "SCB Tabeller"), new KeyValuePair<string, string>("en", "SCB Tables") },
                 CatalogDescriptions = new List<KeyValuePair<string, string>> { new KeyValuePair<string, string>("sv", "SCB - Beskrivning"), new KeyValuePair<string, string>("en", "SCB - Description") },
                 PublisherNames = new List<KeyValuePair<string, string>> { new KeyValuePair<string, string>("en", "Statistics Sweden"), new KeyValuePair<string, string>("sv", "SCB") },
-                DatabaseId = @"C:\Temp\Databases\Example/Menu.xml",
+                DatabaseId = @"C:\Temp\Database\Menu2.xml",
                 //DatabaseId = @"C:\Temp\StatFin2018\StatFin\Menu.xml",
                 //DatabaseId = "ssd",
                 DatabaseType = DatabaseType.PX,
@@ -27,8 +27,8 @@ namespace TestApp
                 LandingPageUrl = "http://localhost:56338/goto/",
                 //LandingPageUrl = "http://www.statistikdatabasen.scb.se/goto/",
                 License = "http://creativecommons.org/publicdomain/zero/1.0/",
-                ThemeMapping = @"C:\Temp\DataportalXML\TestApp\Themes.json",
-                OrganizationMapping = @"C:\Temp\DataportalXML\TestApp\Organizations.json",
+                ThemeMapping = @"C:\temp\DataportalXML\Themes.json",
+                OrganizationMapping = @"C:\temp\DataportalXML\Organizations.json",
                 MainLanguage = "en",
             };
             DcatWriter.WriteToFile("../../../test.xml", settings);
