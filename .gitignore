@@ -337,3 +337,4 @@ ASALocalRun/
 *SqlDb.config
 *Web.config
 /test.xml
+/.github/copilot-instructions.md
