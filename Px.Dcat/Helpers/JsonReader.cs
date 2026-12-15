@@ -12,5 +12,12 @@ namespace Px.Dcat.Helpers
             Dictionary<string, string> mapping = JsonConvert.DeserializeObject<Dictionary<string, string>>(json);
             return mapping;
         }
+
+        public static List<string> ReadStringList(string fileName)
+        {
+            string json = File.ReadAllText(fileName);
+            List<string> values = JsonConvert.DeserializeObject<List<string>>(json);
+            return values;
+        }
     }
 }

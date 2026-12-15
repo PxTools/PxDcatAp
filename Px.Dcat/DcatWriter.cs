@@ -9,6 +9,8 @@ namespace Px.Dcat
     {
         private static XmlDocument _doc = new XmlDocument();
         private static XmlNamespaceManager _nsm = new XmlNamespaceManager(_doc.NameTable);
+        private const string HvdApplicableLegislationUri = "http://data.europa.eu/eli/reg_impl/2023/138/oj";
+        private const string HvdCategoryUri = "http://data.europa.eu/bna/c_e1da4e07";
 
         /// <summary>
         /// Create xml file based on settings
@@ -40,6 +42,7 @@ namespace Px.Dcat
             _nsm.AddNamespace("dcat", "http://www.w3.org/ns/dcat#");
             _nsm.AddNamespace("foaf", "http://xmlns.com/foaf/0.1/");
             _nsm.AddNamespace("vcard", "http://www.w3.org/2006/vcard/ns#");
+            _nsm.AddNamespace("dcatap", "http://data.europa.eu/r5r/");
 
             XmlDeclaration declaration = _doc.CreateXmlDeclaration("1.0", "utf-8", null);
             _doc.AppendChild(declaration);
@@ -297,6 +300,15 @@ namespace Px.Dcat
 
             dElem.AppendChild(accessElem);
 
+            if (d.IsHvd)
+            {
+                XmlElement legislationElem = createElem("dcatap", "applicableLegislation", "rdf", "resource", HvdApplicableLegislationUri);
+                dElem.AppendChild(legislationElem);
+
+                XmlElement hvdCategoryElem = createElem("dcatap", "hvdCategory", "rdf", "resource", HvdCategoryUri);
+                dElem.AppendChild(hvdCategoryElem);
+            }
+
             return dElem;
         }
 
@@ -400,6 +412,12 @@ namespace Px.Dcat
             //license
             XmlElement licenseElem = createElem("dcterms", "license", "rdf", "resource", dst.License);
             distr.AppendChild(licenseElem);
+
+            if (dst.IsHvd)
+            {
+                XmlElement legislationElem = createElem("dcatap", "applicableLegislation", "rdf", "resource", HvdApplicableLegislationUri);
+                distr.AppendChild(legislationElem);
+            }
 
             return distr;
         }

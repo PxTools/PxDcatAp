@@ -21,6 +21,7 @@ namespace Px.Dcat
         public string License;
         public string ThemeMapping;
         public string OrganizationMapping;
+        public string HvdTables;
 
         public string MainLanguage;
     }

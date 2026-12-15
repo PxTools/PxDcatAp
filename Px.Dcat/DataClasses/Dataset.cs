@@ -19,6 +19,7 @@ namespace Px.Dcat.DataClasses
         public List<Distribution> Distributions;
         public string Resource;
         public List<string> Sources;
+        public bool IsHvd;
 
         public List<string> Urls;
     }
