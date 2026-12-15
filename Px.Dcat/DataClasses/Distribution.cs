@@ -9,5 +9,6 @@
         public string Language;
         public string LanguageRaw;
         public string Format;
+        public bool IsHvd;
     }
 }

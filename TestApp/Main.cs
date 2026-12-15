@@ -29,6 +29,7 @@ namespace TestApp
                 License = "http://creativecommons.org/publicdomain/zero/1.0/",
                 ThemeMapping = @"C:\temp\DataportalXML\Themes.json",
                 OrganizationMapping = @"C:\temp\DataportalXML\Organizations.json",
+                HvdTables = @"C:\temp\DataportalXML\HvdTables.json",
                 MainLanguage = "en",
             };
             DcatWriter.WriteToFile("../../../test.xml", settings);

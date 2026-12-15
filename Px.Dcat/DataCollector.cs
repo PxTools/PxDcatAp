@@ -26,6 +26,7 @@ namespace Px.Dcat
         private Dictionary<string, ContactPerson> _contacts = new Dictionary<string, ContactPerson>(); // email to contactPerson
         private DcatSettings _settings;
         private IFetcher _fetcher;
+        private HashSet<string> _hvdTables = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
         private Dictionary<string, string> _themeMapping; // Mapping from PcAxis categories to DCAT standard themes https://docs.dataportal.se/dcat/sv/#dcat_Dataset-dcat_theme
         private Dictionary<string, string> _organizationMapping;
@@ -250,6 +251,19 @@ namespace Px.Dcat
             _settings = dcatSettings;
             _themeMapping = JsonReader.ReadDictionary(_settings.ThemeMapping);
             _organizationMapping = JsonReader.ReadDictionary(_settings.OrganizationMapping);
+            _hvdTables = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            if (!string.IsNullOrEmpty(_settings.HvdTables))
+            {
+                if (File.Exists(_settings.HvdTables))
+                {
+                    List<string> hvdTables = JsonReader.ReadStringList(_settings.HvdTables);
+                    if (hvdTables != null)
+                    {
+                        _hvdTables = new HashSet<string>(hvdTables, StringComparer.OrdinalIgnoreCase);
+                    }
+                }
+            }
 
             if (_settings.DatabaseType == DatabaseType.CNMM)
             {
@@ -772,6 +786,15 @@ namespace Px.Dcat
 
             dataset.Keywords = getKeywords(path, langs);
             dataset.Distributions = getDistributions(selection, path, meta, langs);
+            dataset.IsHvd = _hvdTables.Contains(dataset.Identifier);
+            if (!dataset.IsHvd && _settings.DatabaseType == DatabaseType.PX && dataset.Identifier.EndsWith(".px", StringComparison.OrdinalIgnoreCase))
+            {
+                dataset.IsHvd = _hvdTables.Contains(dataset.Identifier.Substring(0, dataset.Identifier.Length - 3));
+            }
+            foreach (Distribution distribution in dataset.Distributions)
+            {
+                distribution.IsHvd = dataset.IsHvd;
+            }
 
             dataset.Resource = Path.Combine(_settings.BaseUri, "dataset", dataset.Identifier).Replace("\\", "/");
             dataset.Urls = getDatasetUrls(selection, meta, langs);
